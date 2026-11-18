@@ -12,7 +12,6 @@ class UsersController < ApplicationController
 
   # GET /users/orders
   def orders
-<<<<<<< HEAD
     @orders = resume_session&.user&.orders&.includes(line_items: :product)
   end
 
@@ -20,13 +19,7 @@ class UsersController < ApplicationController
   def line_items
     @line_items = resume_session&.user&.line_items
   end
-=======
-    @orders = Current.user.orders.includes(line_items: :products)
-  end
 
-  # GET /users/line_items
-  
->>>>>>> 527c8d6 (create association on product&cart, modified product-line_item asscociation, add association for enabled_products on carts)
   # GET /users/new
   def new
     @user = User.new
