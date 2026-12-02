@@ -48,5 +48,6 @@ module Authentication
   private def terminate_session
     Current.session.destroy
     cookies.delete(:session_id)
+    cookies.delete(:page_hit_counter)
   end
 end
