@@ -3,6 +3,11 @@
   inline-block" id="notice">
     <%= notice %>
   </p>
+<% elsif alert.present? %>
+  <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-lg
+  inline-block" id="alert">
+    <%= alert %>
+  </p>
 <% else %>
   <div id="notice"></div>
 <% end %>
