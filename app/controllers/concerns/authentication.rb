@@ -1,14 +1,27 @@
 module Authentication
   extend ActiveSupport::Concern
-
+  SESSION_TIMEOUT = 5.minutes
   included do
     before_action :require_authentication
+    before_action :check_inactivity_time
     helper_method :authenticated?
   end
 
   class_methods do
     def allow_unauthenticated_access(**options)
       skip_before_action :require_authentication, **options
+    end
+  end
+
+  private def check_inactivity_time
+    resume_session
+    return unless Current.session
+    if Current.session.updated_at < SESSION_TIMEOUT.ago
+      terminate_session
+      flash[:alert] = "You have been logged out due to inactivity of 5 minutes"
+      redirect_to new_session_url
+    else
+      Current.session.touch
     end
   end
 
