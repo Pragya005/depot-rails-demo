@@ -1,0 +1,53 @@
+<div class="max-w-5xl mx-auto px-6 py-8">
+  <h1 class="text-3xl font-bold mb-8">
+    <%= @category.name %>
+  </h1>
+
+  <!-- Direct Category Products -->
+  <section class="mb-10">
+    <h2 class="text-2xl font-semibold mb-4">
+      Products in <%= @category.name %> (<%= @category_products.count %>)
+    </h2>
+
+    <% if @category_products.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+        <% @category_products.each do |product| %>
+          <div class="bg-green-50 p-5 rounded-lg">
+            <h3 class="text-lg font-bold mb-1">
+              <%= link_to product.title, product_path(product), class: "hover:underline" %>
+            </h3>
+            <p class="text-gray-700 font-medium">
+              <%= number_to_currency(product.price) %>
+            </p>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">No direct products in this category.</p>
+    <% end %>
+  </section>
+
+  <!-- Sub-category Products -->
+  <section>
+    <h2 class="text-2xl font-semibold mb-4">
+      Sub-category Products (<%= @sub_category_products.count %>)
+    </h2>
+
+    <% if @sub_category_products.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+        <% @sub_category_products.each do |product| %>
+          <div class="bg-green-50 p-5 rounded-lg">
+            <h3 class="text-lg font-bold mb-1">
+              <%= link_to product.title, product_path(product), class: "hover:underline" %>
+            </h3>
+            <p class="text-gray-700 font-medium">
+              <%= number_to_currency(product.price) %>
+            </p>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">No products found in sub-categories.</p>
+    <% end %>
+  </section>
+</div>
