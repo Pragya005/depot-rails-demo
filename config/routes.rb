@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  get "admin" => "admin#index"
+  constraints(->(req) { req.user_agent.to_s !~ /Firefox/i }) do
   namespace :admin do
     get "reports", to: "reports#index"
     get "categories", to: "categories#index"
@@ -19,6 +19,9 @@ Rails.application.routes.draw do
     resources :line_items
     resources :carts
     resources :orders
+  end
+  end
+  scope "(:locale)" do
     root "store#index", as: "store_index", via: :all
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
