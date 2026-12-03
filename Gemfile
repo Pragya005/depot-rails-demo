@@ -63,7 +63,8 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
+  # Chrome 158 rejects Capybara 3.40's wildcard storage origin during session reset.
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87bbcee0b1380e3aa547cabc062e35946fdb"
   gem "selenium-webdriver"
 end
 
