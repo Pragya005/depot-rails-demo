@@ -21,7 +21,6 @@ class Product < ApplicationRecord
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
   scope :enabled, -> { where(enabled: true) }
-
   # private def ensure_not_referenced_by_any_line_item
   #   unless line_items.empty?
   #     errors.add(:base, "Line Items present")
