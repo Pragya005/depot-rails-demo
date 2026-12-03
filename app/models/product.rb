@@ -5,7 +5,7 @@ class Product < ApplicationRecord
 
   has_one_attached :image
   has_rich_text :description
-  has_many :line_items, dependent: :restrict_with_exception
+  has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
   belongs_to :category, counter_cache: true
   scope :enabled, -> { where(enabled: true) }
@@ -91,4 +91,3 @@ class Product < ApplicationRecord
     Category.find(new_category_id).adjust_parent_products_count(1)
   end
 end
-
