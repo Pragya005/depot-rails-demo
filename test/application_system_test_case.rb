@@ -1,7 +1,7 @@
 # test/application_system_test_case.rb
 require "test_helper"
 
-Capybara.register_driver :headless_chrome do |app|
+Capybara.register_driver :ci_chrome do |app|
   options = Selenium::WebDriver::Chrome::Options.new
   options.add_argument("--headless=new")
   options.add_argument("--no-sandbox")
@@ -17,5 +17,5 @@ Capybara.register_driver :headless_chrome do |app|
 end
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
-  driven_by :headless_chrome, screen_size: [ 1400, 1400 ]
+  driven_by :ci_chrome, screen_size: [ 1400, 1400 ]
 end
