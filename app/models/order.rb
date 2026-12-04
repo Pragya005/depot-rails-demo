@@ -6,6 +6,7 @@ class Order < ApplicationRecord
   validates :name, :address, presence: true
   validates :pay_type, inclusion: pay_types.keys
   has_many :line_items, dependent: :destroy
+  has_many :products, through: :line_items, source: :product
   has_many :support_requests, dependent: :nullify
   validates :email, email: true
   belongs_to :user, optional: true
@@ -38,16 +39,15 @@ class Order < ApplicationRecord
       payment_details[:po_num] = pay_type_params[:po_number]
     end
 
-    payment_result = Pago.make_payment(
+    Pago.make_payment(
       order_id: id,
       payment_method: payment_method,
       payment_details: payment_details
     )
-
     if payment_result.succeeded?
       OrderMailer.received(self).deliver_later
     else
-      raise payment_result.error
+      raise payment_result.error || "Payment failed for order ##{id}"
     end
   end
 end
