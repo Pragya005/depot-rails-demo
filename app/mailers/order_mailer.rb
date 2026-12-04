@@ -16,7 +16,10 @@ class OrderMailer < ApplicationMailer
         attachments["#{product.id}_#{extra_img.filename}"] = extra_img.download
       end
     end
-    mail to: order.email, subject: "Pragmatic Store Order Confirmation"
+    locale = @order.user&.preferred_language || I18n.default_locale
+    I18n.with_locale(locale) do
+     mail to: order.email, subject: t(".subject", id: @order.id)
+    end
   end
 
   # Subject can be set in your I18n file at config/locales/en.yml

@@ -66,3 +66,14 @@ es:
         one: "1 error impidió que se guardara el registro"
         other: "%{count} errores impidieron que se guardara el registro"
   thanks: "Gracias por tu pedido."
+  order_mailer:
+    received:
+      subject: "Confirmación de pedido de Pragmatic Store #%{id}"
+      greeting: "Estimado/a %{name},"
+      intro: "Gracias por su pedido reciente en Depot Bookstore. Ha pedido los siguientes artículos:"
+      image: "Imagen"
+      qty: "Cant."
+      product: "Producto"
+      price: "Precio"
+      total: "Total:"
+      footer_note: "Le enviaremos otro correo electrónico cuando se envíe su pedido."
