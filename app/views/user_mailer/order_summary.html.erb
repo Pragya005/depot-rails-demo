@@ -1,0 +1,46 @@
+<p class="mb-4"><%= t("common.greeting", name: @user.name) %></p>
+
+<p class="mb-6"><%= t(".intro", count: @orders.size) %></p>
+
+<% @orders.each do |order| %>
+  <div class="mb-6 border border-gray-200 rounded p-4">
+    <div class="flex justify-between items-center border-b border-gray-200 pb-2 mb-3">
+      <span class="font-bold">Order #<%= order.id %></span>
+      <span class="text-xs text-gray-500">
+        <%= order.created_at %> &bull; <%= order.pay_type %>
+      </span>
+    </div>
+
+    <table class="w-full text-left border-collapse text-sm">
+      <thead>
+        <tr class="border-b border-gray-200 text-gray-500">
+          <th class="py-1"><%= t("common.qty") %></th>
+          <th class="py-1"><%= t("common.product") %></th>
+          <th class="py-1 text-right"><%= t("common.price") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% order.line_items.each do |item| %>
+          <tr class="border-b border-gray-100">
+            <td class="py-1"><%= item.quantity %>&times;</td>
+            <td class="py-1"><%= item.product.title %></td>
+            <td class="py-1 text-right"><%= number_to_currency(item.total_price) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr class="font-semibold">
+          <td colspan="2" class="pt-2 text-right"><%= t("common.total") %></td>
+          <td class="pt-2 text-right">
+            <%= number_to_currency(order.line_items.sum(&:total_price)) %>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+<% end %>
+
+<p class="font-bold text-right">
+  <%= t(".grand_total") %>
+  <%= number_to_currency(@orders.sum { |o| o.line_items.sum(&:total_price) }) %>
+</p>

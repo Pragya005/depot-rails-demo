@@ -12,4 +12,13 @@ class UserMailer < ApplicationMailer
       subject: "Welcome to Depot"
     )
   end
+
+  def order_summary(user)
+    @user = user
+    @orders = @user.orders.includes(line_items: :product).order(created_at: :desc)
+    locale = @user.preferred_language
+    I18n.with_locale(locale) do
+      mail(to: @user.email_address, subject: t(".subject"))
+    end
+  end
 end
