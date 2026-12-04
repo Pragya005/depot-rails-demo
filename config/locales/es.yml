@@ -69,11 +69,17 @@ es:
   order_mailer:
     received:
       subject: "Confirmación de pedido de Pragmatic Store #%{id}"
-      greeting: "Estimado/a %{name},"
       intro: "Gracias por su pedido reciente en Depot Bookstore. Ha pedido los siguientes artículos:"
       image: "Imagen"
-      qty: "Cant."
-      product: "Producto"
-      price: "Precio"
-      total: "Total:"
       footer_note: "Le enviaremos otro correo electrónico cuando se envíe su pedido."
+  user_mailer:
+    order_summary:
+      subject: "Resumen de su historial de pedidos en Pragmatic Store"
+      intro: "Aquí tiene un resumen consolidado de sus %{count} pedido(s) en Depot Bookstore:"
+      grand_total: "Total gastado en todos los pedidos:"
+  common:
+    greeting: "Estimado/a %{name},"
+    qty: "Cant."
+    product: "Producto"
+    price: "Precio"
+    total: "Total:"

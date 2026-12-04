@@ -1,4 +1,4 @@
-<p class="mb-4"><%= t(".greeting", name: @order.name) %>,</p>
+<p class="mb-4"><%= t("common.greeting", name: @order.name) %>,</p>
 
 <p class="mb-4">
   <%= t(".intro") %>%
@@ -8,9 +8,9 @@
   <thead>
     <tr class="border-b border-gray-300">
       <th class="py-2"><%= t(".image") %></th>
-      <th class="py-2"><%= t(".qty") %></th>
-      <th class="py-2"><%= t(".product") %></th>
-      <th class="py-2 text-right"><%= t(".price") %></th>
+      <th class="py-2"><%= t("common.qty") %></th>
+      <th class="py-2"><%= t("common.product") %></th>
+      <th class="py-2 text-right"><%= t("common.price") %></th>
     </tr>
   </thead>
   <tbody>
@@ -33,7 +33,7 @@
   </tbody>
   <tfoot>
     <tr class="border-t border-gray-300 font-bold">
-      <td colspan="2" class="py-2 text-right"><%= t(".total") %> :</td>
+      <td colspan="2" class="py-2 text-right"><%= t("common.total") %> :</td>
       <td class="py-2 text-right">
         <%= number_to_currency(@order.line_items.sum(&:total_price)) %>
       </td>

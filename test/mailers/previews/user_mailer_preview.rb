@@ -4,4 +4,9 @@ class UserMailerPreview < ActionMailer::Preview
   def welcome_email
     UserMailer.welcome_email
   end
+
+  def order_summary
+    user = User.includes(orders: { line_items: :product }).first
+    UserMailer.order_summary(user)
+  end
 end
