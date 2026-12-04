@@ -75,3 +75,14 @@ en:
     po:
       po_number: "PO #"
   thanks: "Thank you for your order."
+  order_mailer:
+    received:
+      subject: "Pragmatic Store Order Confirmation #%{id}"
+      greeting: "Dear %{name},"
+      intro: "Thank you for your recent order from Depot Bookstore. You ordered the following items:"
+      image: "Image"
+      qty: "Qty"
+      product: "Product"
+      price: "Price"
+      total: "Total:"
+      footer_note: "We'll send you a separate email when your order ships."

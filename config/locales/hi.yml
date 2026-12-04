@@ -1,0 +1,59 @@
+hi:
+  layouts:
+    application:
+      title: "द प्रैग्मैटिक बुकशेल्फ़"
+      home: "होम"
+      questions: "प्रश्न"
+      news: "समाचार"
+      contact: "संपर्क"
+  store:
+    index:
+      title_html: "आपकी <em>प्रैग्मैटिक</em> सूची"
+    product:
+      add_html: "कार्ट में जोड़ें"
+  carts:
+    cart:
+      title: "आपका कार्ट"
+      empty: "कार्ट खाली करें"
+      checkout: "चेकआउट"
+  number:
+    currency:
+      format:
+        unit: "₹"
+        separator: "."
+        delimiter: ","
+        format: "%u%n"
+  orders:
+    new:
+      legend: "कृपया अपना विवरण दर्ज करें"
+    form:
+      name: "नाम"
+      address_html: "पता"
+      email: "ईमेल"
+      pay_type: "भुगतान का प्रकार"
+      pay_prompt_html: "भुगतान का तरीका चुनें"
+      submit: "ऑर्डर दें"
+      pay_types:
+        "Check": "चेक"
+        "Credit Card": "क्रेडिट कार्ड"
+        "Purchase Order": "क्रय आदेश"
+    check:
+      routing_number: "रूटिंग नंबर"
+      account_number: "खाता संख्या"
+    cc:
+      cc_number: "क्रेडिट कार्ड नंबर"
+      expiration_date: "समाप्ति तिथि"
+    po:
+      po_number: "पीओ #"
+  thanks: "आपके ऑर्डर के लिए धन्यवाद।"
+  order_mailer:
+    received:
+      subject: "प्रैग्मैटिक स्टोर ऑर्डर की पुष्टि #%{id}"
+      greeting: "प्रिय %{name},"
+      intro: "डिपोट बुकस्टोर से आपके हालिया ऑर्डर के लिए धन्यवाद। आपने निम्नलिखित पुस्तकें ऑर्डर की हैं:"
+      image: "छवि"
+      qty: "मात्रा"
+      product: "पुस्तक"
+      price: "मूल्य"
+      total: "कुल:"
+      footer_note: "आपका ऑर्डर शिप होने पर हम आपको एक अलग ईमेल भेजेंगे।"
