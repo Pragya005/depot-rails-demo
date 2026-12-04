@@ -14,6 +14,12 @@ class User < ApplicationRecord
   has_one :address, dependent: :destroy
   accepts_nested_attributes_for :address
 
+  enum :preferred_language, {
+    hi: "hindi",
+    en: "english",
+    es: "espanol"
+  }, default: :hi
+
   class Error < StandardError
   end
 

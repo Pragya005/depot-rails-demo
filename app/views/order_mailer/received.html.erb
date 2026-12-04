@@ -1,15 +1,16 @@
-<p class="mb-4">Dear <strong><%= @order.name %></strong>,</p>
+<p class="mb-4"><%= t(".greeting", name: @order.name) %>,</p>
 
 <p class="mb-4">
-  Thank you for your recent order from Depot Bookstore. You ordered the following items:
+  <%= t(".intro") %>%
 </p>
 
 <table class="w-full text-left border-collapse mb-6">
   <thead>
     <tr class="border-b border-gray-300">
-      <th class="py-2">Qty</th>
-      <th class="py-2">Product</th>
-      <th class="py-2 text-right">Price</th>
+      <th class="py-2"><%= t(".image") %></th>
+      <th class="py-2"><%= t(".qty") %></th>
+      <th class="py-2"><%= t(".product") %></th>
+      <th class="py-2 text-right"><%= t(".price") %></th>
     </tr>
   </thead>
   <tbody>
@@ -32,7 +33,7 @@
   </tbody>
   <tfoot>
     <tr class="border-t border-gray-300 font-bold">
-      <td colspan="2" class="py-2 text-right">Total:</td>
+      <td colspan="2" class="py-2 text-right"><%= t(".total") %> :</td>
       <td class="py-2 text-right">
         <%= number_to_currency(@order.line_items.sum(&:total_price)) %>
       </td>
@@ -40,4 +41,4 @@
   </tfoot>
 </table>
 
-<p>We'll send you a separate email when your order ships.</p>
+<p><%= t(".footer_note") %></p>
