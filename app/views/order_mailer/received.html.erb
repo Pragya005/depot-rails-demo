@@ -1,5 +1,43 @@
-<h1>Order#received</h1>
+<p class="mb-4">Dear <strong><%= @order.name %></strong>,</p>
 
-<p>
-  <%= @greeting %>, find me in app/views/order_mailer/received.html.erb
+<p class="mb-4">
+  Thank you for your recent order from Depot Bookstore. You ordered the following items:
 </p>
+
+<table class="w-full text-left border-collapse mb-6">
+  <thead>
+    <tr class="border-b border-gray-300">
+      <th class="py-2">Qty</th>
+      <th class="py-2">Product</th>
+      <th class="py-2 text-right">Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @order.line_items.each do |item| %>
+      <% product = item.product %>
+      <tr class="border-b border-gray-200">
+        <td class="py-2 pr-3">
+          <% if product.images.attached? %>
+            <% first_img = product.images.first %>
+            <%= image_tag attachments["#{product.id}_#{first_img.filename}"].url,
+                          alt: product.title,
+                          class: "w-12 h-16 object-cover rounded" %>
+          <% end %>
+        </td>
+        <td class="py-2"><%= item.quantity %>&times;</td>
+        <td class="py-2"><%= product.title %></td>
+        <td class="py-2 text-right"><%= number_to_currency(item.total_price) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr class="border-t border-gray-300 font-bold">
+      <td colspan="2" class="py-2 text-right">Total:</td>
+      <td class="py-2 text-right">
+        <%= number_to_currency(@order.line_items.sum(&:total_price)) %>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+
+<p>We'll send you a separate email when your order ships.</p>
