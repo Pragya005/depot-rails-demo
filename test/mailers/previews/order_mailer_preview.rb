@@ -2,7 +2,8 @@
 class OrderMailerPreview < ActionMailer::Preview
   # Preview this email at http://localhost:3000/rails/mailers/order_mailer/received
   def received
-    OrderMailer.received
+    order = Order.joins(:line_items).last || Order.last
+    OrderMailer.received(order)
   end
 
   # Preview this email at http://localhost:3000/rails/mailers/order_mailer/shipped

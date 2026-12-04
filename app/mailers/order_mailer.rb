@@ -1,5 +1,4 @@
 class OrderMailer < ApplicationMailer
-  default from: "Pragya Varshney <pragyavarshney.web@gmail.com>"
   # Subject can be set in your I18n file at config/locales/en.yml
   # with the following lookup:
   #
@@ -7,7 +6,16 @@ class OrderMailer < ApplicationMailer
   #
   def received(order)
     @order = order
+    @order.products.each do |product|
+      next unless product.images.attached?
 
+      first_img = product.images.first
+      attachments.inline["#{product.id}_#{first_img.filename}"] = first_img.download
+
+      product.images.drop(1).first(2).each_with_index do |extra_img, idx|
+        attachments["#{product.id}_#{extra_img.filename}"] = extra_img.download
+      end
+    end
     mail to: order.email, subject: "Pragmatic Store Order Confirmation"
   end
 
@@ -18,7 +26,6 @@ class OrderMailer < ApplicationMailer
   #
   def shipped(order)
     @order = order
-
     mail to: order.email, subject: "Pragmatic Store Order Shipped"
   end
 

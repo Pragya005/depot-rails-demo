@@ -1,8 +1,11 @@
-Dear <%= @order.name %>
+Dear <%= @order.name %>,
 
-Thank you for your order from The Pragmatic Store.
-You ordered the following items:
+Thank you for your recent order from Depot Bookstore. You ordered the following items:
 
-<%= render @order.line_items -%> # trims following whitespace
+<% @order.line_items.each do |item| -%>
+* <%= item.quantity %>x <%= item.product.title %> - <%= number_to_currency(item.total_price) %>
+<% end -%>
 
-We will send you a separate email when your order has shipped.
+Total: <%= number_to_currency(@order.line_items.sum(&:total_price)) %>
+
+We'll send you a separate email when your order ships.
