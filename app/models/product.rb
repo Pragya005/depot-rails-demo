@@ -35,8 +35,7 @@ class Product < ApplicationRecord
   #     throw :abort
   #   end
   # end
-
-  def self.products_in_atleast_one_line_item
+  def self.referenced_by_line_items
     joins(:line_items).distinct
   end
 
@@ -44,7 +43,7 @@ class Product < ApplicationRecord
   #   joins(:line_items).distinct.pluck(:title)
   # end
 
-  def self.title_of_products_in_atleast_one_line_item2
+  def self.referenced_by_line_items_titles
     where.associated(:line_items).distinct.pluck(:title)
   end
 
