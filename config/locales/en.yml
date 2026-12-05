@@ -92,8 +92,7 @@ en:
       successful_deletion: "Order was successfully destroyed."
     update:
       successful_updation: "Order was successfully updated."
-    ensure_cart_isnt_empty:
-      empty_cart: "Your cart is empty."
+    empty_cart: "Your cart is empty."
     check:
       routing_number: "Routing Number"
       account_number: "Account Number"
