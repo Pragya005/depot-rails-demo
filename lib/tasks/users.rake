@@ -13,4 +13,15 @@ namespace :users do
       puts "User with email #{args[:email]} not found."
     end
   end
+
+  desc "Send a consolidated summary email of all orders and items to each user"
+  task send_order_summaries: :environment do
+    users = User.includes(orders: { line_items: :product })
+    users.find_each do |user|
+      UserMailer.order_summary(user).deliver_now
+      puts "Sent order summary to #{user.email_address} (#{user.preferred_language})"
+    end
+
+    puts "Finished! Sent consolidated order summary email(s) to all users."
+  end
 end

@@ -28,6 +28,8 @@
 #       enabled: "ON"
 
 en:
+  application:
+    translation_not_available: "%{locale} translation not available"
   layouts:
     application:
       title: "The Pragmatic Bookshelf"
@@ -45,6 +47,24 @@ en:
       title: "Your Cart"
       empty: "Empty Cart"
       checkout: "Checkout"
+    create:
+      successful_creation: "Cart was successfully created."
+    update:
+      successful_updation: "Cart was successfully updated."
+    destroy:
+      empty_cart: "Your cart is currently empty"
+    invalid_cart:
+      cart_invalid: "Invalid cart"
+  categories:
+    create:
+      successful_creation: "Category was successfully created."
+    update:
+      successful_updation: "Category was successfully updated."
+    destroy:
+      successful_deletion: "Category was successfully deleted."
+  line_items:
+    destroy:
+      successful_deletion: "Line Item was successfully destroyed."
   number:
     currency:
       format:
@@ -66,6 +86,13 @@ en:
         "Check": "Check"
         "Credit Card": "Credit Card"
         "Purchase Order": "Purchase Order"
+    create:
+      thanks: "Thank you for your order."
+    destroy:
+      successful_deletion: "Order was successfully destroyed."
+    update:
+      successful_updation: "Order was successfully updated."
+    empty_cart: "Your cart is empty."
     check:
       routing_number: "Routing Number"
       account_number: "Account Number"
@@ -74,4 +101,57 @@ en:
       expiration_date: "Expiration Date"
     po:
       po_number: "PO #"
-  thanks: "Thank you for your order."
+  order_mailer:
+    received:
+      subject: "Pragmatic Store Order Confirmation #%{id}"
+      intro: "Thank you for your recent order from Depot Bookstore. You ordered the following items:"
+      image: "Image"
+      footer_note: "We'll send you a separate email when your order ships."
+  user_mailer:
+    order_summary:
+      subject: "Your Pragmatic Store Order History Summary"  
+      intro: "Here is a consolidated summary of your %{count} order(s) with Depot Bookstore:"
+      grand_total: "Total Spent Across All Orders:"
+  common:
+    greeting: "Dear %{name},"
+    qty: "Quantity"
+    product: "Product"
+    price: "Price"
+    total: "Total:"
+  admin:
+    base:
+      access_denied: "You don't have privileges to access this page."
+  authentication:
+    session_expired: "You have been logged out due to inactivity for 5 minutes."
+    login_required: "Please log in to proceed."
+  passwords:
+    rate_limited: "Try again later."
+    create:
+      instructions_sent: "Password reset instructions sent (if a user with that email address exists)."
+    update:
+      reset_success: "Password has been reset."
+      password_mismatch: "Passwords did not match."
+    set_user_by_token:
+      invalid_or_expired: "Password reset link is invalid or has expired."
+  products:
+    create:
+      successful_creation: "Product was successfully created."
+    update:
+      successful_updation: "Product was successfully updated."
+    destroy:
+      successful_deletion: "Product was successfully destroyed."
+  sessions:
+    rate_limited: "Try again later."
+    create:
+      invalid_credentials: "Try another email address or password."
+  support_requests:
+    update:
+      response_sent: "Response sent to %{email}."
+  users:
+    create:
+      successful_creation: "User %{name} was successfully created."
+    update:
+      successful_updation: "User %{name} was successfully updated."
+    destroy:
+      successful_deletion: "User was successfully destroyed."
+      last_user_cannot_be_deleted: "The last user cannot be deleted."

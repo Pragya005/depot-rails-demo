@@ -16,6 +16,14 @@ es:
       title: "Tu Carrito"
       empty: "Vaciar Carrito"
       checkout: "Finalizar Compra"
+    create:
+      successful_creation: "El carrito se creó correctamente."
+    update:
+      successful_updation: "El carrito se actualizó correctamente."
+    destroy:
+      empty_cart: "Tu carrito está vacío."
+    invalid_cart:
+      cart_invalid: "El carrito no es válido."
   number:
     currency:
       format:
@@ -46,6 +54,14 @@ es:
       expiration_date: "Fecha de vencimiento"
     po:
       po_number: "Nº de orden de compra"
+    create:
+      thanks: "Gracias por tu pedido."
+    update:
+      successful_updation: "El pedido se actualizó correctamente."
+    destroy:
+      successful_deletion: "El pedido se eliminó correctamente."
+    ensure_cart_isnt_empty:
+      empty_cart: "Tu carrito está vacío."
   activerecord:
     models:
       order: "Pedido"
@@ -66,3 +82,69 @@ es:
         one: "1 error impidió que se guardara el registro"
         other: "%{count} errores impidieron que se guardara el registro"
   thanks: "Gracias por tu pedido."
+  order_mailer:
+    received:
+      subject: "Confirmación de pedido de Pragmatic Store #%{id}"
+      intro: "Gracias por su pedido reciente en Depot Bookstore. Ha pedido los siguientes artículos:"
+      image: "Imagen"
+      footer_note: "Le enviaremos otro correo electrónico cuando se envíe su pedido."
+  user_mailer:
+    order_summary:
+      subject: "Resumen de su historial de pedidos en Pragmatic Store"
+      intro: "Aquí tiene un resumen consolidado de sus %{count} pedido(s) en Depot Bookstore:"
+      grand_total: "Total gastado en todos los pedidos:"
+  common:
+    greeting: "Estimado/a %{name},"
+    qty: "Cant."
+    product: "Producto"
+    price: "Precio"
+    total: "Total:"
+  application:
+    translation_not_available: "La traducción al %{locale} no está disponible."
+  admin:
+    base:
+      access_denied: "No tienes permiso para acceder a esta página."
+  authentication:
+    session_expired: "Se cerró tu sesión por inactividad durante 5 minutos."
+    login_required: "Inicia sesión para continuar."
+  categories:
+    create:
+      successful_creation: "La categoría se creó correctamente."
+    update:
+      successful_updation: "La categoría se actualizó correctamente."
+    destroy:
+      successful_deletion: "La categoría se eliminó correctamente."
+  line_items:
+    destroy:
+      successful_deletion: "El artículo se eliminó correctamente."
+  passwords:
+    rate_limited: "Inténtalo de nuevo más tarde."
+    create:
+      instructions_sent: "Se enviaron instrucciones para restablecer la contraseña si existe una cuenta con ese correo electrónico."
+    update:
+      reset_success: "Se restableció la contraseña."
+      password_mismatch: "Las contraseñas no coinciden."
+    set_user_by_token:
+      invalid_or_expired: "El enlace para restablecer la contraseña no es válido o ha caducado."
+  products:
+    create:
+      successful_creation: "El producto se creó correctamente."
+    update:
+      successful_updation: "El producto se actualizó correctamente."
+    destroy:
+      successful_deletion: "El producto se eliminó correctamente."
+  sessions:
+    rate_limited: "Inténtalo de nuevo más tarde."
+    create:
+      invalid_credentials: "Prueba con otro correo electrónico o contraseña."
+  support_requests:
+    update:
+      response_sent: "Se envió una respuesta a %{email}."
+  users:
+    create:
+      successful_creation: "El usuario %{name} se creó correctamente."
+    update:
+      successful_updation: "El usuario %{name} se actualizó correctamente."
+    destroy:
+      successful_deletion: "El usuario se eliminó correctamente."
+      last_user_cannot_be_deleted: "No se puede eliminar al último usuario."

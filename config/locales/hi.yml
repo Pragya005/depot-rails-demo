@@ -1,0 +1,130 @@
+hi:
+  layouts:
+    application:
+      title: "द प्रैग्मैटिक बुकशेल्फ़"
+      home: "होम"
+      questions: "प्रश्न"
+      news: "समाचार"
+      contact: "संपर्क"
+  store:
+    index:
+      title_html: "आपकी <em>प्रैग्मैटिक</em> सूची"
+    product:
+      add_html: "कार्ट में जोड़ें"
+  carts:
+    cart:
+      title: "आपका कार्ट"
+      empty: "कार्ट खाली करें"
+      checkout: "चेकआउट"
+    create:
+      successful_creation: "कार्ट सफलतापूर्वक बनाया गया।"
+    update:
+      successful_updation: "कार्ट सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      empty_cart: "आपका कार्ट अभी खाली है।"
+    invalid_cart:
+      cart_invalid: "अमान्य कार्ट।"
+  number:
+    currency:
+      format:
+        unit: "₹"
+        separator: "."
+        delimiter: ","
+        format: "%u%n"
+  orders:
+    new:
+      legend: "कृपया अपना विवरण दर्ज करें"
+    form:
+      name: "नाम"
+      address_html: "पता"
+      email: "ईमेल"
+      pay_type: "भुगतान का प्रकार"
+      pay_prompt_html: "भुगतान का तरीका चुनें"
+      submit: "ऑर्डर दें"
+      pay_types:
+        "Check": "चेक"
+        "Credit Card": "क्रेडिट कार्ड"
+        "Purchase Order": "क्रय आदेश"
+    check:
+      routing_number: "रूटिंग नंबर"
+      account_number: "खाता संख्या"
+    cc:
+      cc_number: "क्रेडिट कार्ड नंबर"
+      expiration_date: "समाप्ति तिथि"
+    po:
+      po_number: "पीओ #"
+    create:
+      thanks: "आपके ऑर्डर के लिए धन्यवाद।"
+    update:
+      successful_updation: "ऑर्डर सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      successful_deletion: "ऑर्डर सफलतापूर्वक हटाया गया।"
+    ensure_cart_isnt_empty:
+      empty_cart: "आपका कार्ट खाली है।"
+  thanks: "आपके ऑर्डर के लिए धन्यवाद।"
+  order_mailer:
+    received:
+      subject: "प्रैग्मैटिक स्टोर ऑर्डर की पुष्टि #%{id}"
+      intro: "डिपोट बुकस्टोर से आपके हालिया ऑर्डर के लिए धन्यवाद। आपने निम्नलिखित पुस्तकें ऑर्डर की हैं:"
+      image: "छवि"
+      footer_note: "आपका ऑर्डर शिप होने पर हम आपको एक अलग ईमेल भेजेंगे।"
+  user_mailer:
+    order_summary:
+      subject: "आपका प्रैग्मैटिक स्टोर ऑर्डर सारांश"
+      intro: "डिपोट बुकस्टोर के साथ आपके %{count} ऑर्डर का समेकित विवरण यहाँ दिया गया है:"
+      grand_total: "सभी ऑर्डर का कुल योग:"
+  common:
+    greeting: "प्रिय %{name},"
+    qty: "मात्रा"
+    product: "पुस्तक"
+    price: "मूल्य"
+    total: "ऑर्डर कुल:"
+  application:
+    translation_not_available: "%{locale} भाषा में अनुवाद उपलब्ध नहीं है।"
+  admin:
+    base:
+      access_denied: "आपको इस पृष्ठ तक पहुँचने की अनुमति नहीं है।"
+  authentication:
+    session_expired: "5 मिनट तक निष्क्रिय रहने के कारण आपको लॉग आउट कर दिया गया है।"
+    login_required: "आगे बढ़ने के लिए कृपया लॉग इन करें।"
+  categories:
+    create:
+      successful_creation: "श्रेणी सफलतापूर्वक बनाई गई।"
+    update:
+      successful_updation: "श्रेणी सफलतापूर्वक अपडेट की गई।"
+    destroy:
+      successful_deletion: "श्रेणी सफलतापूर्वक हटाई गई।"
+  line_items:
+    destroy:
+      successful_deletion: "लाइन आइटम सफलतापूर्वक हटाया गया।"
+  passwords:
+    rate_limited: "कृपया कुछ देर बाद फिर प्रयास करें।"
+    create:
+      instructions_sent: "यदि इस ईमेल पते का उपयोगकर्ता मौजूद है, तो पासवर्ड रीसेट निर्देश भेज दिए गए हैं।"
+    update:
+      reset_success: "पासवर्ड रीसेट कर दिया गया है।"
+      password_mismatch: "पासवर्ड मेल नहीं खाते।"
+    set_user_by_token:
+      invalid_or_expired: "पासवर्ड रीसेट लिंक अमान्य है या समाप्त हो चुका है।"
+  products:
+    create:
+      successful_creation: "उत्पाद सफलतापूर्वक बनाया गया।"
+    update:
+      successful_updation: "उत्पाद सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      successful_deletion: "उत्पाद सफलतापूर्वक हटाया गया।"
+  sessions:
+    rate_limited: "कृपया कुछ देर बाद फिर प्रयास करें।"
+    create:
+      invalid_credentials: "कृपया दूसरा ईमेल पता या पासवर्ड आज़माएँ।"
+  support_requests:
+    update:
+      response_sent: "%{email} को जवाब भेज दिया गया है।"
+  users:
+    create:
+      successful_creation: "उपयोगकर्ता %{name} सफलतापूर्वक बनाया गया।"
+    update:
+      successful_updation: "उपयोगकर्ता %{name} सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      successful_deletion: "उपयोगकर्ता सफलतापूर्वक हटाया गया।"
+      last_user_cannot_be_deleted: "अंतिम उपयोगकर्ता को हटाया नहीं जा सकता।"
