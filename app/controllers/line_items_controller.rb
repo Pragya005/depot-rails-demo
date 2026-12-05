@@ -64,7 +64,7 @@ class LineItemsController < ApplicationController
   def destroy
     @line_item.destroy!
     respond_to do |format|
-      format.html { redirect_to store_index_url, notice: "Line item was successfully destroyed.", status: :see_other }
+      format.html { redirect_to store_index_url, notice: t(".successful_deletion"), status: :see_other }
       format.json { head :no_content }
     end
   end

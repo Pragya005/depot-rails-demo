@@ -16,6 +16,14 @@ hi:
       title: "आपका कार्ट"
       empty: "कार्ट खाली करें"
       checkout: "चेकआउट"
+    create:
+      successful_creation: "कार्ट सफलतापूर्वक बनाया गया।"
+    update:
+      successful_updation: "कार्ट सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      empty_cart: "आपका कार्ट अभी खाली है।"
+    invalid_cart:
+      cart_invalid: "अमान्य कार्ट।"
   number:
     currency:
       format:
@@ -45,6 +53,14 @@ hi:
       expiration_date: "समाप्ति तिथि"
     po:
       po_number: "पीओ #"
+    create:
+      thanks: "आपके ऑर्डर के लिए धन्यवाद।"
+    update:
+      successful_updation: "ऑर्डर सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      successful_deletion: "ऑर्डर सफलतापूर्वक हटाया गया।"
+    ensure_cart_isnt_empty:
+      empty_cart: "आपका कार्ट खाली है।"
   thanks: "आपके ऑर्डर के लिए धन्यवाद।"
   order_mailer:
     received:
@@ -63,3 +79,52 @@ hi:
     product: "पुस्तक"
     price: "मूल्य"
     total: "ऑर्डर कुल:"
+  application:
+    translation_not_available: "%{locale} भाषा में अनुवाद उपलब्ध नहीं है।"
+  admin:
+    base:
+      access_denied: "आपको इस पृष्ठ तक पहुँचने की अनुमति नहीं है।"
+  authentication:
+    session_expired: "5 मिनट तक निष्क्रिय रहने के कारण आपको लॉग आउट कर दिया गया है।"
+    login_required: "आगे बढ़ने के लिए कृपया लॉग इन करें।"
+  categories:
+    create:
+      successful_creation: "श्रेणी सफलतापूर्वक बनाई गई।"
+    update:
+      successful_updation: "श्रेणी सफलतापूर्वक अपडेट की गई।"
+    destroy:
+      successful_deletion: "श्रेणी सफलतापूर्वक हटाई गई।"
+  line_items:
+    destroy:
+      successful_deletion: "लाइन आइटम सफलतापूर्वक हटाया गया।"
+  passwords:
+    rate_limited: "कृपया कुछ देर बाद फिर प्रयास करें।"
+    create:
+      instructions_sent: "यदि इस ईमेल पते का उपयोगकर्ता मौजूद है, तो पासवर्ड रीसेट निर्देश भेज दिए गए हैं।"
+    update:
+      reset_success: "पासवर्ड रीसेट कर दिया गया है।"
+      password_mismatch: "पासवर्ड मेल नहीं खाते।"
+    set_user_by_token:
+      invalid_or_expired: "पासवर्ड रीसेट लिंक अमान्य है या समाप्त हो चुका है।"
+  products:
+    create:
+      successful_creation: "उत्पाद सफलतापूर्वक बनाया गया।"
+    update:
+      successful_updation: "उत्पाद सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      successful_deletion: "उत्पाद सफलतापूर्वक हटाया गया।"
+  sessions:
+    rate_limited: "कृपया कुछ देर बाद फिर प्रयास करें।"
+    create:
+      invalid_credentials: "कृपया दूसरा ईमेल पता या पासवर्ड आज़माएँ।"
+  support_requests:
+    update:
+      response_sent: "%{email} को जवाब भेज दिया गया है।"
+  users:
+    create:
+      successful_creation: "उपयोगकर्ता %{name} सफलतापूर्वक बनाया गया।"
+    update:
+      successful_updation: "उपयोगकर्ता %{name} सफलतापूर्वक अपडेट किया गया।"
+    destroy:
+      successful_deletion: "उपयोगकर्ता सफलतापूर्वक हटाया गया।"
+      last_user_cannot_be_deleted: "अंतिम उपयोगकर्ता को हटाया नहीं जा सकता।"
