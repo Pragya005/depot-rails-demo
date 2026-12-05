@@ -30,7 +30,7 @@ class OrdersController < ApplicationController
         if @order.saved_change_to_ship_date?
           OrderMailer.ship_date_updated(@order).deliver_later
         end
-        format.html { redirect_to @order, notice: "Order was successfully updated." }
+        format.html { redirect_to @order, notice: t(".successful_updation") }
         format.json { render :show, status: :ok, location: @order }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -50,7 +50,7 @@ class OrdersController < ApplicationController
         session[:cart_id] = nil
         ChargeOrderJob.perform_later(@order, pay_type_params.to_h)
         # @order.charge!(pay_type_params) - we dont do this because payment portal api can make our application slow
-        format.html { redirect_to store_index_url(locale: I18n.locale), notice: I18n.t(".thanks") }
+        format.html { redirect_to store_index_url(locale: I18n.locale), notice: t(".thanks") }
         format.json { render :show, status: :created, location: @order }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -64,7 +64,7 @@ class OrdersController < ApplicationController
     @order.destroy!
 
     respond_to do |format|
-      format.html { redirect_to orders_url, notice: "Order was successfully destroyed." }
+      format.html { redirect_to orders_url, notice: t(".successful_deletion") }
       format.json { head :no_content }
     end
   end
@@ -79,7 +79,7 @@ class OrdersController < ApplicationController
 
   private def ensure_cart_isnt_empty
     if @cart.line_items.empty?
-      redirect_to store_index_url, notice: "Your cart is empty"
+      redirect_to store_index_url, notice: t(".empty_cart")
     end
   end
 

@@ -18,7 +18,7 @@ module Authentication
     return unless Current.session
     if Current.session.updated_at < SESSION_TIMEOUT.ago
       terminate_session
-      flash[:alert] = "You have been logged out due to inactivity of 5 minutes"
+      flash[:alert] = t("authentication.session_expired")
       redirect_to new_session_url
     else
       Current.session.touch
@@ -43,7 +43,7 @@ module Authentication
 
   private def request_authentication
     session[:return_to_after_authenticating] = request.url
-    flash[:notice] = "Please login to proceed"
+    flash[:notice] = t("authentication.login_required")
     redirect_to new_session_path
   end
 
