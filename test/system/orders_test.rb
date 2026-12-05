@@ -6,6 +6,7 @@ class OrdersTest < ApplicationSystemTestCase
     fill_in "Enter your email address", with: users(:one).email_address
     fill_in "Enter your password", with: "password"
     click_button "Sign in"
+    assert_no_button "Sign in"
   end
   test "check dynamic fields" do
     visit store_index_url
