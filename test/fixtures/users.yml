@@ -3,6 +3,7 @@ one:
   name: one
   email_address: one@example.com
   password_digest: <%= password_digest %>
+  preferred_language: en
 
 two:
   name: two 

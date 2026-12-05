@@ -5,6 +5,6 @@ class UserMailerTest < ActionMailer::TestCase
     mail = UserMailer.welcome_email(users(:one))
     assert_equal "Welcome to Depot", mail.subject
     assert_equal [ "one@example.com" ], mail.to
-    assert_equal [ "from@example.com" ], mail.from
+    assert_equal [ "pragmaticstore@gmail.com" ], mail.from
   end
 end
