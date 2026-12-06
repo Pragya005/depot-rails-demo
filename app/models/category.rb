@@ -2,7 +2,7 @@ class Category < ApplicationRecord
   belongs_to :parent, class_name: "Category", optional: true, inverse_of: :sub_categories
   has_many :sub_categories, class_name: "Category", foreign_key: :parent_id, inverse_of: :parent, dependent: :destroy
   has_many :products, dependent: :restrict_with_error
-  has_many :all_sub_categories_products, through: :sub_categories, source: :products, dependent: :restrict_with_error
+  has_many :all_sub_categories_products, through: :sub_categories, source: :products
 
   validate :ensure_one_level_nesting_of_sub_categories
   validates :name, uniqueness: { scope: :parent_id }, if: -> { name.present? }
