@@ -1,0 +1,24 @@
+<% if Current.user %>
+  <div id="<%= dom_id(product, :user_rating) %>">
+    <% if rating.persisted? %>
+      <p>Your current rating: <strong><%= format("%.1f", rating.score) %> / 5</strong></p>
+    <% end %>
+
+    <%= form_with model: [product, rating], url: product_ratings_path(product), method: :post do |f| %>
+      <div>
+        <% unless rating.persisted? %>
+          <%= f.label :score, "Rate this product:" %>
+        <% else %>
+          <%= f.label :score, "Update your rating:" %>
+        <% end %>
+        <%= f.select :score, options_for_select((0..10).map { |n| [format("%.1f", n * 0.5), n * 0.5] }, rating.score), { prompt: "Select a rating" }, required: true %>
+      </div>
+
+      <div class = "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium">
+        <%= f.submit rating.persisted? ? "Update Rating" : "Submit Rating" %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p><%= link_to "Log in", new_session_path %> to rate this product.</p>
+<% end %>

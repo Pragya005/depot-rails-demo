@@ -7,6 +7,8 @@ class Product < ApplicationRecord
   has_rich_text :description
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
+  has_many :ratings, dependent: :destroy
+  has_many :raters, through: :ratings, source: :user
   belongs_to :category, counter_cache: true
   scope :enabled, -> { where(enabled: true) }
 
@@ -76,6 +78,10 @@ class Product < ApplicationRecord
     if images.length > 3
       errors.add(:images, "Cannot attach more than 3 images")
     end
+  end
+
+  def average_rating
+    ratings&.average(:score)&.round(1)
   end
 
   private def set_default_title
