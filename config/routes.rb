@@ -15,7 +15,9 @@ Rails.application.routes.draw do
   end
   get "categories/*invalid_path/books", to: redirect("/")
   scope "(:locale)" do
-    resources :products, path: "books"
+    resources :products, path: "books" do
+      resources :ratings, only: [ :create ]
+    end
     resources :line_items
     resources :carts
     resources :orders
