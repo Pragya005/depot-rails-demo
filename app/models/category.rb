@@ -5,7 +5,7 @@ class Category < ApplicationRecord
   has_many :all_sub_categories_products, through: :sub_categories, source: :products
 
   validate :ensure_one_level_nesting_of_sub_categories
-  validates :name, uniqueness: { scope: :parent_id }, if: -> { name.present? }
+  validates :name, presence: true, uniqueness: { scope: :parent_id, if: -> { name.present? } }
 
   after_update_commit :update_parent_products_count, if: :saved_change_to_parent_id?
 
@@ -27,6 +27,6 @@ class Category < ApplicationRecord
   end
 
   def adjust_parent_products_count(amount)
-    Category.update_counters(self.parent&.id, products_count: amount)
+    Category.update_counters(self.parent_id, products_count: amount)
   end
 end
