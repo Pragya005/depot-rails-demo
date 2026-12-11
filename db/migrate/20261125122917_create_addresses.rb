@@ -4,8 +4,8 @@ class CreateAddresses < ActiveRecord::Migration[8.1]
       t.string :state
       t.string :city
       t.string :country
-      t.integer :pincode
-      t.references :user, null: false, foreign_key: true
+      t.string :pincode
+      t.references :user, null: false, foreign_key: true, index: { unique: true }
       t.timestamps
     end
   end

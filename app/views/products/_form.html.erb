@@ -49,7 +49,7 @@
   
   <div>
     <%= form.label :category %>
-    <%= form.collection_select :category_id, Category.all, :id, :name, { prompt: "Select One" }, class: "block shadow-sm rounded-md border px-3 py-2 mt-2" %>
+    <%= form.collection_select :category_id, Category.includes(:parent).sort_by(&:full_name), :id, :full_name, { prompt: "Select One" }, class: "block shadow-sm rounded-md border px-3 py-2 mt-2" %>
   </div>
 
   <div class="my-5">

@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
   before_action :set_user, only: %i[ show edit update destroy ]
+  before_action :initialize_address, only: %i[ edit update ]
 
   # GET /users or /users.json
   def index
@@ -79,5 +80,9 @@ class UsersController < ApplicationController
   # Only allow a list of trusted parameters through.
   private def user_params
     params.expect(user: [ :name, :email_address, :password, :password_confirmation, address_attributes: [ :city, :state, :country, :pincode ] ])
+  end
+
+  private def initialize_address
+    @address = @user.build_address unless @user.address
   end
 end
