@@ -22,8 +22,7 @@ hi:
       successful_updation: "कार्ट सफलतापूर्वक अपडेट किया गया।"
     destroy:
       empty_cart: "आपका कार्ट अभी खाली है।"
-    invalid_cart:
-      cart_invalid: "अमान्य कार्ट।"
+    cart_invalid: "अमान्य कार्ट।"
   number:
     currency:
       format:
@@ -82,8 +81,7 @@ hi:
   application:
     translation_not_available: "%{locale} भाषा में अनुवाद उपलब्ध नहीं है।"
   admin:
-    base:
-      access_denied: "आपको इस पृष्ठ तक पहुँचने की अनुमति नहीं है।"
+    access_denied: "आपको इस पृष्ठ तक पहुँचने की अनुमति नहीं है।"
   authentication:
     session_expired: "5 मिनट तक निष्क्रिय रहने के कारण आपको लॉग आउट कर दिया गया है।"
     login_required: "आगे बढ़ने के लिए कृपया लॉग इन करें।"

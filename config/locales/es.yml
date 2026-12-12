@@ -22,8 +22,7 @@ es:
       successful_updation: "El carrito se actualizó correctamente."
     destroy:
       empty_cart: "Tu carrito está vacío."
-    invalid_cart:
-      cart_invalid: "El carrito no es válido."
+    cart_invalid: "El carrito no es válido."
   number:
     currency:
       format:
@@ -102,8 +101,7 @@ es:
   application:
     translation_not_available: "La traducción al %{locale} no está disponible."
   admin:
-    base:
-      access_denied: "No tienes permiso para acceder a esta página."
+    access_denied: "No tienes permiso para acceder a esta página."
   authentication:
     session_expired: "Se cerró tu sesión por inactividad durante 5 minutos."
     login_required: "Inicia sesión para continuar."
