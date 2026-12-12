@@ -53,8 +53,7 @@ en:
       successful_updation: "Cart was successfully updated."
     destroy:
       empty_cart: "Your cart is currently empty"
-    invalid_cart:
-      cart_invalid: "Invalid cart"
+    cart_invalid: "Invalid cart"
   categories:
     create:
       successful_creation: "Category was successfully created."
@@ -119,8 +118,7 @@ en:
     price: "Price"
     total: "Total:"
   admin:
-    base:
-      access_denied: "You don't have privileges to access this page."
+    access_denied: "You don't have privileges to access this page."
   authentication:
     session_expired: "You have been logged out due to inactivity for 5 minutes."
     login_required: "Please log in to proceed."

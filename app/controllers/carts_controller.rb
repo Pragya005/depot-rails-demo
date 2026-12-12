@@ -74,6 +74,6 @@ class CartsController < ApplicationController
 
   private def invalid_cart
     logger.error "Attempt to access invalid cart #{params[:id]}"
-    redirect_to store_index_url, notice: t("carts.invalid_cart.cart_invalid")
+    redirect_to store_index_url, notice: t("carts.cart_invalid")
   end
 end
