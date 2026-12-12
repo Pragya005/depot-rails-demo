@@ -42,7 +42,9 @@ class OrdersTest < ApplicationSystemTestCase
     Order.delete_all
     visit store_index_url
     click_on "Add to Cart", match: :first
+    assert_selector "#cart table"
     click_on "Checkout"
+    assert_selector "select#order_pay_type"
     fill_in "Name", with: "Drashti"
     fill_in "Address", with: "123 Main Street"
     fill_in "Email", with: "pragyajoney2005@gmail.com"
