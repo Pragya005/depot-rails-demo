@@ -37,7 +37,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
     respond_to do |format|
       if @user.save
-        format.html { redirect_to users_url, notice: "User #{@user.name} was successfully created." }
+        format.html { redirect_to users_url, notice: t(".successful_creation", name: @user.name) }
         format.json { render :show, status: :created, location: @user }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -50,7 +50,7 @@ class UsersController < ApplicationController
   def update
     respond_to do |format|
       if @user.update(user_params)
-        format.html { redirect_to users_url, notice: "User #{@user.name} was successfully updated.", status: :see_other }
+        format.html { redirect_to users_url, notice: t(".successful_updation", name: @user.name), status: :see_other }
         format.json { render :show, status: :ok, location: @user }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -64,13 +64,13 @@ class UsersController < ApplicationController
     @user.destroy!
 
     respond_to do |format|
-      format.html { redirect_to users_path, notice: "User was successfully destroyed.", status: :see_other }
+      format.html { redirect_to users_path, notice: t(".successful_deletion"), status: :see_other }
       format.json { head :no_content }
     end
   end
 
-  rescue_from User::Error do |e|
-    redirect_to users_url, notice: e.message
+  rescue_from User::Error do
+    redirect_to users_url, notice: t("users.destroy.last_user_cannot_be_deleted")
   end
 
   private def set_user
