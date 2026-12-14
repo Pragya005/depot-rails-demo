@@ -3,7 +3,7 @@ class ProductsController < ApplicationController
 
   # GET /products or /products.json
   def index
-    @products = Product.where(locale: I18n.locale.to_s).order(:id)
+    @products = Product.includes(:ratings).where(locale: I18n.locale.to_s).order(:id)
     respond_to do |format|
       format.html
       format.json { render json: @products.map { |product|
@@ -16,6 +16,8 @@ class ProductsController < ApplicationController
 
   # GET /products/1 or /products/1.json
   def show
+    @product = Product.find(params[:id])
+    @user_rating = @product.ratings.find_or_initialize_by(user: Current.user) if Current.user
   end
 
   # GET /products/new

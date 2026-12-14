@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
   constraints(->(req) { req.user_agent.to_s !~ /Firefox/i }) do
+  namespace :admin do
+    get "reports", to: "reports#index"
+    get "categories", to: "categories#index"
+  end
   resources :support_requests, only: [ :index, :update ]
   resource :session
   resources :passwords, param: :token
@@ -11,14 +15,12 @@ Rails.application.routes.draw do
   end
   get "categories/*invalid_path/books", to: redirect("/")
   scope "(:locale)" do
-    resources :products, path: "books"
+    resources :products, path: "books" do
+      resources :ratings, only: [ :create ]
+    end
     resources :line_items
     resources :carts
     resources :orders
-    namespace :admin do
-      get "reports", to: "reports#index"
-      get "categories", to: "categories#index"
-    end
   end
   end
   scope "(:locale)" do

@@ -55,4 +55,7 @@
         <%= product.permalink %>
     </div>
   <% end %>
+  <div id="<%= dom_id(product, :average_rating) %>">
+    <%= render "products/average_rating", product: product %>
+  </div>
 </div>
