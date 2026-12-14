@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  get "admin" => "admin#index"
+  constraints(->(req) { req.user_agent.to_s !~ /Firefox/i }) do
   namespace :admin do
     get "reports", to: "reports#index"
     get "categories", to: "categories#index"
@@ -7,15 +7,21 @@ Rails.application.routes.draw do
   resources :support_requests, only: [ :index, :update ]
   resource :session
   resources :passwords, param: :token
-  get "users/orders", to: "users#orders", as: "user_orders"
-  get "users/line_items", to: "users#line_items", as: "user_line_items"
+  get "my-orders", to: "users#orders", as: "user_orders"
+  get "my-items", to: "users#line_items", as: "user_line_items"
   resources :users
-  resources :categories
+  resources :categories do
+    get :products, path: "books", constraints: { category_id: /\d+/ }
+  end
+  get "categories/*invalid_path/books", to: redirect("/")
   scope "(:locale)" do
-    resources :products
+    resources :products, path: "books"
     resources :line_items
     resources :carts
     resources :orders
+  end
+  end
+  scope "(:locale)" do
     root "store#index", as: "store_index", via: :all
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
