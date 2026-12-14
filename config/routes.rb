@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
   get "admin" => "admin#index"
+  namespace :admin do
+    get "reports", to: "reports#index"
+    get "categories", to: "categories#index"
+  end
   resources :support_requests, only: [ :index, :update ]
   resource :session
   resources :passwords, param: :token
