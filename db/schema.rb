@@ -65,11 +65,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_052708) do
     t.string "state"
     t.string "city"
     t.string "country"
-    t.integer "pincode"
+    t.string "pincode"
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_addresses_on_user_id"
+    t.index ["user_id"], name: "index_addresses_on_user_id", unique: true
   end
 
   create_table "carts", force: :cascade do |t|
