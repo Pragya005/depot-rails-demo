@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
+  default from: "Pragmatic Store <pragmaticstore@gmail.com>", "X-SYSTEM-PROCESS-ID" => -> { Process.pid.to_s }
   layout "mailer"
 end

@@ -1,6 +1,13 @@
 require "application_system_test_case"
 class OrdersTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
+  setup do
+    visit new_session_url
+    fill_in "Enter your email address", with: users(:one).email_address
+    fill_in "Enter your password", with: "password"
+    click_button "Sign in"
+    assert_no_button "Sign in"
+  end
   test "check dynamic fields" do
     visit store_index_url
     click_on "Add to Cart", match: :first
@@ -35,7 +42,9 @@ class OrdersTest < ApplicationSystemTestCase
     Order.delete_all
     visit store_index_url
     click_on "Add to Cart", match: :first
+    assert_selector "#cart table"
     click_on "Checkout"
+    assert_selector "select#order_pay_type"
     fill_in "Name", with: "Drashti"
     fill_in "Address", with: "123 Main Street"
     fill_in "Email", with: "pragyajoney2005@gmail.com"
@@ -57,7 +66,7 @@ class OrdersTest < ApplicationSystemTestCase
     assert_equal 1, order.line_items.size
     mail = ActionMailer::Base.deliveries.last
     assert_equal [ "pragyajoney2005@gmail.com" ], mail.to
-    assert_equal "Pragya Varshney <pragyavarshney.web@gmail.com>", mail[:from].value
-    assert_equal "Pragmatic Store Order Confirmation", mail.subject
+    assert_equal "Pragmatic Store <pragmaticstore@gmail.com>", mail[:from].value
+    assert_equal "Pragmatic Store Order Confirmation \##{order.id}", mail.subject
   end
 end
