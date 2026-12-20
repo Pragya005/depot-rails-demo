@@ -26,7 +26,9 @@ Rails.application.routes.draw do
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
-  match "*invalid_path", to: "application#not_found", via: :all
+  constraints(->(req) { req.path !~ /\A\/rails(?:\/|\z)/ }) do
+    match "*invalid_path", to: "application#not_found", via: :all
+  end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

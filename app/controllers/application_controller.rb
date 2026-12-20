@@ -3,6 +3,8 @@ class ApplicationController < ActionController::Base
   before_action :set_page_hit_counter, if: -> { request.get? }
   around_action :track_response_time
   include Authentication
+  allow_unauthenticated_access only: :not_found
+  skip_before_action :check_inactivity_time, only: :not_found
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
