@@ -4,6 +4,8 @@ class User < ApplicationRecord
   validates :email_address, presence: true, email: true
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :ratings, dependent: :destroy
+  has_many :rated_products, through: :ratings, source: :product
   before_destroy :ensure_not_an_admin
   before_update :ensure_not_an_admin, :ensure_cannot_be_admin
   normalizes :email_address, with: ->(e) { e.strip.downcase }

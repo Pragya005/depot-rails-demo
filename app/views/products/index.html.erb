@@ -42,6 +42,9 @@
             <p>
               <%= number_to_currency(product.price) %>
             </p>
+            <div id="<%= dom_id(product, :average_rating) %>">
+              <%= render "products/average_rating", product: product %>
+            </div>
           </td>
           <td class="px-3">
             <ul>

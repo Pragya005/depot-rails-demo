@@ -10,7 +10,9 @@ Rails.application.routes.draw do
         resources :support_requests, only: [ :index, :update ]
         resource :session
         resources :users
-        resources :products, path: "books"
+        resources :products, path: "books" do
+          resources :ratings, only: [ :create ], constraints: { product_id: /\d+/ }
+        end
         resources :line_items
         resources :carts
         resources :orders
