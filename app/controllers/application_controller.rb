@@ -1,5 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :set_i18n_locale_from_params
+  before_action :set_page_hit_counter, if: -> { request.get? }
+  around_action :track_response_time
   include Authentication
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -20,5 +22,18 @@ class ApplicationController < ActionController::Base
     else
       I18n.locale = I18n.default_locale
     end
+  end
+
+  private def set_page_hit_counter
+    cookies.signed[:page_hit_counter] ||= 0
+    @hit_count = cookies.signed[:page_hit_counter].to_i + 1
+    cookies.signed[:page_hit_counter] = { value: @hit_count }
+  end
+
+  private def track_response_time
+    start_time = Time.now
+    yield
+    response_time = (Time.now - start_time) * 1000
+    response.set_header("X-responded-in", "#{response_time}ms")
   end
 end
