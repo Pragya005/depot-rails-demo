@@ -29,4 +29,8 @@ class Category < ApplicationRecord
   def adjust_parent_products_count(amount)
     Category.update_counters(self.parent_id, products_count: amount)
   end
+
+  def full_name
+    parent ? "#{parent.name} -> #{name}" : name
+  end
 end
