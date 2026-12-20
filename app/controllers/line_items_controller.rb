@@ -26,7 +26,7 @@ class LineItemsController < ApplicationController
 
   # POST /line_items or /line_items.json
   def create
-    product = Product.find(params[:product_id])
+    product = Product.find_by_id(params[:product_id])
     @line_item = @cart.add_product(product)
 
     respond_to do |format|
@@ -71,7 +71,8 @@ class LineItemsController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   private def set_line_item
-    @line_item = LineItem.find(params.expect(:id))
+    @line_item = LineItem.find_by_id(params.expect(:id))
+    render_object_not_found unless @line_item
   end
 
   # Only allow a list of trusted parameters through.

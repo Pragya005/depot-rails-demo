@@ -21,4 +21,14 @@ class ApplicationController < ActionController::Base
       I18n.locale = I18n.default_locale
     end
   end
+
+  private def render_object_not_found
+    if request.format.json?
+      render json: { error: "Object not found!!" }, status: :not_found
+    elsif request.format.html?
+      render "application/not_found", status: :not_found
+    else
+      render plain: "Object not found!!", status: :not_found
+    end
+  end
 end
