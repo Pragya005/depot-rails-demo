@@ -1,34 +1,32 @@
 Rails.application.routes.draw do
-  constraints(->(req) { req.user_agent.to_s !~ /Firefox/i }) do
-  namespace :admin do
-    get "reports", to: "reports#index"
-    get "categories", to: "categories#index"
-  end
-  resources :support_requests, only: [ :index, :update ]
-  resource :session
-  resources :passwords, param: :token
-  get "my-orders", to: "users#orders", as: "user_orders"
-  get "my-items", to: "users#line_items", as: "user_line_items"
-  resources :users
-  resources :categories do
-    get :products, path: "books", constraints: { category_id: /\d+/ }
-  end
-  get "categories/*invalid_path/books", to: redirect("/")
-  scope "(:locale)" do
-    resources :products, path: "books"
-    resources :line_items
-    resources :carts
-    resources :orders
-  end
-  end
-  scope "(:locale)" do
+  scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
+    constraints(->(req) { req.user_agent.to_s !~ /Firefox/i }) do
+      namespace :admin do
+        get "reports", to: "reports#index"
+        get "categories", to: "categories#index"
+      end
+      resources :passwords, param: :token
+      constraints(id: /\d+/) do
+        resources :support_requests, only: [ :index, :update ]
+        resource :session
+        resources :users
+        resources :products, path: "books"
+        resources :line_items
+        resources :carts
+        resources :orders
+        resources :categories do
+          get :products, path: "books", constraints: { category_id: /\d+/ }
+        end
+      end
+      get "categories/*invalid_path/books", to: redirect("/")
+      get "my-orders", to: "users#orders", as: "user_orders"
+      get "my-items", to: "users#line_items", as: "user_line_items"
+    end
     root "store#index", as: "store_index", via: :all
   end
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
+  match "*invalid_path", to: "application#not_found", via: :all
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

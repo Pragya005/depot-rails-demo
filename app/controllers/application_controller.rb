@@ -24,6 +24,14 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def default_url_options
+    { locale: I18n.locale }
+  end
+
+  def not_found
+    render plain: "Sorry, the requested page does not exist", status: :not_found
+  end
+
   private def set_page_hit_counter
     cookies.signed[:page_hit_counter] ||= 0
     @hit_count = cookies.signed[:page_hit_counter].to_i + 1

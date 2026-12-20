@@ -6,9 +6,9 @@ class CategoriesController < ApplicationController
   end
 
   def products
-    @category = Category.find(params[:category_id])
-    @category_products = @category.products
-    @sub_category_products = @category.all_sub_categories_products
+    @category = Category.find_by_id(params[:category_id])
+    @category_products = @category&.products
+    @sub_category_products = @category&.all_sub_categories_products
   end
   def show
   end

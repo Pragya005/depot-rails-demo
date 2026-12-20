@@ -1,4 +1,5 @@
 <div class="max-w-5xl mx-auto px-6 py-8">
+  <% unless @category.nil? %>
   <h1 class="text-3xl font-bold mb-8">
     <%= @category.name %>
   </h1>
@@ -50,4 +51,7 @@
       <p class="text-gray-600">No products found in sub-categories.</p>
     <% end %>
   </section>
+  <% else %>
+    <p> Requested Category does not exist!! </p>
+  <% end %>
 </div>
