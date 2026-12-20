@@ -10,13 +10,13 @@
 
   <div data-controller="image-slider">
     <div class="slide-container">
-      <% @product.images.each_with_index do |image, index| %>
+      <% product.images.each_with_index do |image, index| %>
         <div data-image-slider-target="slide" class="<%= index == 0 ? '' : 'hidden' %>">
           <%= image_tag image, class: "w-full h-96 object-contain" %>
         </div>
       <% end %>
     </div>
-    <% if @product.images.size > 1 %>
+    <% if product.images.size > 1 %>
       <button class="absolute left-3 top-1/2 -translate-y-1/2 z-10"
       data-action="click->image-slider#previous"> <%# event->controller#method %>
         Previous
