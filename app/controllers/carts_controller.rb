@@ -64,7 +64,7 @@ class CartsController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   private def set_cart
-    @cart = Cart.find(params.expect(:id))
+    @cart = Cart.find_by_id(params.expect(:id))
   end
 
   # Only allow a list of trusted parameters through.

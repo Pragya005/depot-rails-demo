@@ -70,7 +70,8 @@ class OrdersController < ApplicationController
   end
 
   private def set_order
-    @order = Order.find(params[:id])
+    @order = Order.find_by_id(params[:id])
+    render_object_not_found unless @order
   end
 
   private def order_params

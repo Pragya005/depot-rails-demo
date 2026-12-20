@@ -71,8 +71,9 @@ class UsersController < ApplicationController
   end
 
   private def set_user
-      @user = User.find(params.expect(:id))
-    end
+    @user = User.find_by_id(params.expect(:id))
+    render_object_not_found unless @user
+  end
 
     # Only allow a list of trusted parameters through.
     def user_params
